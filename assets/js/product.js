@@ -67,7 +67,6 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ---------- área de compra ---------- */
   var cat = $('[data-cat]'); cat.textContent = CI.catName(p.categoria); cat.href = catUrl;
   $('[data-nome]').textContent = p.nome;
-  $('[data-estrelas]').innerHTML = new Array(6).join(I.estrela);
   $('[data-preco]').textContent = CI.money(p.preco);
   if (p.precoAntigo) { var s = $('[data-preco-antigo]'); s.hidden = false; s.textContent = CI.money(p.precoAntigo); }
   $('[data-pix]').textContent = CI.money(CI.pix(p.preco));

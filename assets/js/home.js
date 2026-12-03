@@ -1,4 +1,4 @@
-/* Home — slideshow, categorias, vitrines, ambientes, materiais, depoimentos, Instagram */
+/* Home — banner rotativo, categorias, vitrines, ambientes, materiais, depoimentos, Instagram */
 document.addEventListener('DOMContentLoaded', function () {
   var CI = window.CI, UI = window.UI, $ = UI.$, $$ = UI.$$, I = UI.icons, esc = UI.esc;
 
@@ -6,67 +6,100 @@ document.addEventListener('DOMContentLoaded', function () {
   $$('[data-src-id]').forEach(function (img) {
     img.src = CI.img(CI.P[img.getAttribute('data-src-id')], +img.getAttribute('data-w'), +img.getAttribute('data-h'));
   });
-  $$('.hero-seta, .seta-btn').forEach(function (b) {
-    var prev = b.getAttribute('data-hero') === '-1' || b.getAttribute('data-trilho-btn') === '-1';
+  $$('.vit-seta, .seta-btn').forEach(function (b) {
+    var prev = b.getAttribute('data-vit-seta') === '-1' || b.getAttribute('data-trilho-btn') === '-1';
     b.innerHTML = prev ? I.setaEsq : I.seta;
   });
 
-  /* ---------- 1. slideshow do hero ---------- */
-  var slides = [
-    { img: CI.P.hero1, leg: 'Sala de estar com o Sofá Jatobá', prod: 'sofa-jatoba' },
-    { img: CI.P.hero2, leg: 'Sala clara com a Cortina Linho natural', prod: 'cortina-linho' },
-    { img: CI.P.hero3, leg: 'O bouclé do Sofá Ipê, feito na nossa fábrica', prod: 'sofa-ipe' }
+  /* ---------- 1. banner rotativo: lançamento, oferta, coleção, fábrica e serviço ----------
+     Na loja real: seção "Banner rotativo (Slideshow)" do Ipanema. Cada slide tem uma imagem para computador
+     e outra para celular, com os blocos de Título, Texto e Botão por cima (o cartão bordô é um bloco Grupo). */
+  var ipe = CI.byId('sofa-ipe');
+  var maiorDesc = CI.products.reduce(function (m, p) { return p.precoAntigo ? Math.max(m, Math.round((1 - p.preco / p.precoAntigo) * 100)) : m; }, 0);
+  // tom: "escuro" = texto claro sobre foto escura; "claro" = texto escuro sobre foto clara; "cartao" = texto num cartão bordô
+  // fp / fpM: ponto de foco do recorte [x, y] no computador e no celular
+  var vits = [
+    { aba: 'Sofá Ipê', tag: 'Lançamento', tom: 'claro', img: CI.P.hero3, fp: [.72, .55], fpM: [.7, .62],
+      tit: 'Chegou o Sofá Ipê', txt: 'Curvas em bouclé e assento fundo para a família inteira. Feito na nossa fábrica, em três tamanhos.',
+      preco: '<strong>' + CI.money(ipe.preco) + '</strong> ou 10x de ' + CI.money(CI.parcela(ipe.preco)) + ' sem juros',
+      cta: 'Ver o Sofá Ipê', href: 'produto.html?id=sofa-ipe' },
+    { aba: 'Ofertas', tag: 'Oferta de fim de ano', tom: 'cartao', img: CI.P.hero1, fp: [.62, .6], fpM: [.5, .6],
+      tit: 'Até ' + maiorDesc + '% de desconto no fim de ano', txt: 'Peças selecionadas com preço especial até 31 de dezembro. Em 10x sem juros ou com 5% de desconto no Pix.',
+      cta: 'Ver as ofertas', href: 'categoria.html?oferta=1' },
+    { aba: 'Coleção Cerrado', tag: 'Coleção', tom: 'escuro', img: CI.P.cerrado, fp: [.62, .5], fpM: [.5, .5],
+      tit: 'Coleção Cerrado', txt: 'Tons de terra, couro natural e madeira escura, inspirados na paisagem de Brasília.',
+      cta: 'Ver a coleção', href: 'categoria.html?colecao=cerrado' },
+    { aba: 'Feito na fábrica', tag: 'Da nossa fábrica', tom: 'escuro', img: CI.P.fabrica, fp: [.62, .6], fpM: [.62, .6],
+      tit: 'Seu sofá, do seu jeito', txt: 'Você escolhe o modelo, a medida e o tecido. A gente fabrica aqui em Brasília e entrega montado no DF.',
+      cta: 'Ver como funciona', href: '#fabrica' },
+    { aba: 'Design de interiores', tag: 'Atendimento', tom: 'claro', img: CI.P.hero2, fp: [.62, .5], fpM: [.66, .55],
+      tit: 'Projeto da sala com a nossa equipe', txt: 'Traga as medidas e fotos do ambiente, ou receba a nossa equipe em casa para montar uma proposta.',
+      cta: 'Conhecer o serviço', href: 'sobre.html#design' }
   ];
-  var box = $('[data-hero-slides]'), card = $('[data-hero-card]'), leg = $('[data-hero-leg]'), num = $('[data-hero-n]');
-  box.innerHTML = slides.map(function (s, i) {
-    return '<figure class="slide' + (i === 0 ? ' ativo' : '') + '"><img src="' + CI.img(s.img, 1000, 1300) + '" alt="' + esc(s.leg) + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + ' width="1000" height="1300"></figure>';
+  function recorte(id, w, h, fp) { return CI.img(id, w, h) + '&crop=focalpoint&fp-x=' + fp[0] + '&fp-y=' + fp[1]; }
+  var vit = $('.vitrine'), palco = $('[data-vit-palco]'), caixa = $('[data-vit-slides]'), abasBox = $('[data-vit-abas]'), pausaV = $('[data-vit-pausa]');
+  caixa.innerHTML = vits.map(function (s, i) {
+    return '<div class="vit-slide tom-' + s.tom + '" id="vit-slide-' + i + '" role="tabpanel" aria-roledescription="slide" aria-label="' + (i + 1) + ' de ' + vits.length + ': ' + esc(s.aba) + '">' +
+      '<picture><source media="(max-width: 700px)" srcset="' + recorte(s.img, 800, 1000, s.fpM) + '">' +
+      '<img src="' + recorte(s.img, 1800, 790, s.fp) + '" alt="" width="1800" height="790"' + (i ? ' fetchpriority="low"' : ' fetchpriority="high"') + '></picture>' +
+      '<div class="vit-txt"><span class="vit-tag">' + esc(s.tag) + '</span><h2 class="vit-tit">' + esc(s.tit) + '</h2><p class="vit-desc">' + esc(s.txt) + '</p>' +
+      (s.preco ? '<p class="vit-preco">' + s.preco + '</p>' : '') +
+      '<a class="btn ' + (s.tom === 'claro' ? 'btn-escuro' : 'btn-claro') + ' vit-cta" href="' + s.href + '">' + esc(s.cta) + '</a></div></div>';
   }).join('');
-  var atual = 0, timer = null;
-  function mostra(i) {
-    atual = (i + slides.length) % slides.length;
-    $$('.slide', box).forEach(function (f, k) { f.classList.toggle('ativo', k === atual); });
-    var s = slides[atual], p = CI.byId(s.prod);
-    leg.textContent = s.leg;
-    num.textContent = atual + 1;
-    card.href = 'produto.html?id=' + p.id;
-    card.innerHTML = '<img src="' + CI.img(p.imgs[0], 160, 200) + '" alt="" width="80" height="100"><span><small>' + esc(CI.catName(p.categoria)) + '</small>' + esc(p.nome) + '<b>' + CI.money(p.preco) + '</b></span>' + I.seta;
-    if (primeira) { primeira = false; return; }
-    card.classList.remove('troca'); void card.offsetWidth; card.classList.add('troca');
+  abasBox.innerHTML = vits.map(function (s, i) {
+    return '<button class="vit-aba" type="button" role="tab" id="vit-aba-' + i + '" aria-controls="vit-slide-' + i + '"><span class="vit-aba-nome">' + esc(s.aba) + '</span><span class="vit-prog" aria-hidden="true"><i></i></span></button>';
+  }).join('');
+  var vSlides = $$('.vit-slide', caixa), vAbas = $$('.vit-aba', abasBox), vAtual = 0;
+  function vMostra(i, pessoa) {
+    vAtual = (i + vits.length) % vits.length;
+    // a troca só é anunciada pelo leitor de tela quando foi a pessoa que pediu
+    caixa.setAttribute('aria-live', pessoa ? 'polite' : 'off');
+    vSlides.forEach(function (s, k) { var on = k === vAtual; s.classList.toggle('ativo', on); s.inert = !on; });
+    vAbas.forEach(function (a, k) { var on = k === vAtual; a.setAttribute('aria-selected', String(on)); a.tabIndex = on ? 0 : -1; });
   }
-  var primeira = true;
-  // troca automática: para com o botão de pausa, com o mouse sobre a foto, com o foco dentro do hero
-  // e com "reduzir movimento". O contador só é anunciado quando a troca é feita pela pessoa.
-  var hero = $('.hero'), cont = $('.hero-cont'), pausa = $('[data-hero-pausa]');
+
+  // troca automática: a barra da aba ativa enche (CSS) e, quando termina, entra o próximo destaque.
+  // Para enquanto o mouse está sobre o carrossel, quando o foco do teclado entra nele (volta só pelo botão),
+  // com o botão de pausa e com "reduzir movimento" (aí nem começa).
   var ICO_PAUSA = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>';
   var ICO_PLAY = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
-  var pausado = false, comMouse = false, comFoco = false;
-  function auto() {
-    clearInterval(timer);
-    var roda = !pausado && !comMouse && !comFoco && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    hero.setAttribute('data-auto', roda ? 'on' : 'off');
-    if (roda) timer = setInterval(function () { cont.setAttribute('aria-live', 'off'); mostra(atual + 1); }, 6000);
+  var semMov = window.matchMedia('(prefers-reduced-motion: reduce)'), vPausado = false, vMouse = false;
+  function vAuto() {
+    vit.setAttribute('data-auto', semMov.matches ? 'off' : (vPausado || vMouse ? 'parado' : 'on'));
+    pausaV.hidden = semMov.matches;
+    pausaV.innerHTML = vPausado ? ICO_PLAY : ICO_PAUSA;
+    pausaV.setAttribute('aria-label', vPausado ? 'Retomar a troca automática dos destaques' : 'Pausar a troca automática dos destaques');
   }
-  function pintaPausa() {
-    pausa.innerHTML = pausado ? ICO_PLAY : ICO_PAUSA;
-    pausa.setAttribute('aria-pressed', String(pausado));
-    pausa.setAttribute('aria-label', pausado ? 'Retomar a troca automática das fotos' : 'Pausar a troca automática das fotos');
-  }
-  pausa.addEventListener('click', function () { pausado = !pausado; pintaPausa(); auto(); });
-  pintaPausa();
-  $$('[data-hero]').forEach(function (b) { b.addEventListener('click', function () { cont.setAttribute('aria-live', 'polite'); mostra(atual + (+b.getAttribute('data-hero'))); auto(); }); });
-  var porta = $('.hero-porta');
-  porta.addEventListener('mouseenter', function () { comMouse = true; auto(); });
-  porta.addEventListener('mouseleave', function () { comMouse = false; auto(); });
-  hero.addEventListener('focusin', function () { comFoco = true; auto(); });
-  hero.addEventListener('focusout', function (e) { if (!hero.contains(e.relatedTarget)) { comFoco = false; auto(); } });
-  var x0 = null;
-  box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  box.addEventListener('touchend', function (e) {
-    if (x0 === null) return;
-    var dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) { mostra(atual + (dx < 0 ? 1 : -1)); auto(); }
+  if (semMov.addEventListener) semMov.addEventListener('change', vAuto);
+  abasBox.addEventListener('animationend', function (e) {
+    if (e.animationName === 'vitEnche' && vit.getAttribute('data-auto') === 'on') vMostra(vAtual + 1, false);
   });
-  mostra(0); auto();
+  pausaV.addEventListener('click', function () { vPausado = !vPausado; vAuto(); });
+  vit.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { vMouse = true; vAuto(); } });
+  vit.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { vMouse = false; vAuto(); } });
+  vit.addEventListener('focusin', function (e) {
+    if (vit.contains(e.relatedTarget)) return;
+    if (e.target.matches && e.target.matches(':focus-visible')) { vPausado = true; vAuto(); }
+  });
+  $$('[data-vit-seta]').forEach(function (b) {
+    b.addEventListener('click', function () { vMostra(vAtual + (+b.getAttribute('data-vit-seta')), true); });
+  });
+  abasBox.addEventListener('click', function (e) {
+    var a = e.target.closest('.vit-aba'); if (a) vMostra(vAbas.indexOf(a), true);
+  });
+  abasBox.addEventListener('keydown', function (e) {
+    var alvo = { ArrowRight: vAtual + 1, ArrowLeft: vAtual - 1, Home: 0, End: vits.length - 1 }[e.key];
+    if (alvo === undefined) return;
+    e.preventDefault(); vMostra(alvo, true); vAbas[vAtual].focus();
+  });
+  var vx0 = null, vy0 = null;
+  palco.addEventListener('touchstart', function (e) { vx0 = e.touches[0].clientX; vy0 = e.touches[0].clientY; }, { passive: true });
+  palco.addEventListener('touchend', function (e) {
+    if (vx0 === null) return;
+    var dx = e.changedTouches[0].clientX - vx0, dy = e.changedTouches[0].clientY - vy0; vx0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) vMostra(vAtual + (dx < 0 ? 1 : -1), true);
+  });
+  vMostra(0, false); vAuto();
 
   /* ---------- 2. benefícios ---------- */
   var ben = [

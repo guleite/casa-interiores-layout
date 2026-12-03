@@ -4,9 +4,9 @@ Protótipo navegável da nova loja virtual da Casa Interiores e Design, loja de 
 
 ## Páginas
 
-- `index.html`: página inicial
+- `index.html`: página inicial, aberta por um carrossel de banners (lançamento, oferta, coleção, fábrica e serviço de design)
 - `categoria.html`: lista de produtos com filtros e busca
-- `produto.html`: página de produto
+- `produto.html`: página de produto, com avaliações dos clientes
 - `ambientes.html`: inspiração por ambiente
 - `carrinho.html`: carrinho com cálculo de frete
 - `sobre.html`: institucional, loja física, FAQ e contato
@@ -21,5 +21,6 @@ O botão **"Ver seções do Ipanema"**, no canto inferior esquerdo, marca cada b
 
 - As fotos são do Unsplash e devem ser trocadas pelas fotos reais da loja.
 - Depoimentos, avaliações, CNPJ, horário, endereço e políticas são textos provisórios.
+- As avaliações dos produtos são fictícias, geradas a partir de textos de exemplo em `assets/js/avaliacoes.js`. Na loja publicada, elas vêm de um app de avaliações da Nuvemshop, com as avaliações reais dos clientes.
 - O checkout é ilustrativo: na loja publicada, o cliente segue para o checkout nativo da Nuvemshop.
 - As páginas têm `noindex` para não aparecerem nos buscadores.

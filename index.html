@@ -19,28 +19,21 @@
   <div data-site-header></div>
 
   <main id="conteudo">
-    <!-- 1. Banner rotativo (Slideshow) -->
-    <section class="hero" data-ipanema="Banner rotativo (Slideshow) + CSS da seção" data-tipo="secao">
-      <div class="wrap hero-in">
-        <div class="hero-txt">
-          <h1 class="hero-tit"><span class="h-l1">Entre.</span> <span class="h-l2 serif">Sinta-se em casa.</span></h1>
-          <p class="hero-sub">Móveis, tapetes, cortinas e objetos escolhidos para casas de Brasília. E sofás feitos na nossa própria fábrica.</p>
-          <div class="hero-ctas">
-            <a class="btn btn-escuro" href="categoria.html">Comprar agora</a>
-            <a class="btn btn-linha" href="ambientes.html">Ver ambientes</a>
-          </div>
-          <div class="hero-nav">
-            <button class="ic-btn hero-seta" type="button" data-hero="-1" aria-label="Slide anterior"></button>
-            <span class="hero-cont" aria-live="off"><b data-hero-n>1</b> de 3</span>
-            <button class="ic-btn hero-seta" type="button" data-hero="1" aria-label="Próximo slide"></button>
-            <button class="ic-btn hero-pausa" type="button" data-hero-pausa aria-pressed="false" aria-label="Pausar a troca automática das fotos"></button>
-            <p class="hero-leg" data-hero-leg></p>
-          </div>
+    <!-- 1. Banner rotativo (Slideshow): lançamento, oferta, coleção, fábrica e serviço -->
+    <h1 class="sr-only">Casa Interiores e Design: móveis e decoração em Brasília</h1>
+    <section class="vitrine" aria-roledescription="carrossel" aria-label="Destaques da loja" data-auto="off"
+      data-ipanema="Banner rotativo (Slideshow): imagem de computador e de celular em cada slide, com blocos de Título, Texto e Botão" data-tipo="secao">
+      <div class="wrap">
+        <div class="vit-palco" data-vit-palco>
+          <div class="vit-slides" data-vit-slides aria-live="off"></div>
         </div>
-        <div class="hero-porta">
-          <div class="porta-linha" aria-hidden="true"></div>
-          <div class="porta" data-hero-slides></div>
-          <a class="hero-card" href="#" data-hero-card></a>
+        <div class="vit-nav" data-ipanema="Abas com o nome de cada slide (CSS e JS no tema)" data-tipo="app">
+          <button class="ic-btn vit-pausa" type="button" data-vit-pausa aria-label="Pausar a troca automática dos destaques"></button>
+          <div class="vit-abas" role="tablist" aria-label="Escolha um destaque" data-vit-abas></div>
+          <div class="vit-setas">
+            <button class="ic-btn vit-seta" type="button" data-vit-seta="-1" aria-label="Destaque anterior"></button>
+            <button class="ic-btn vit-seta" type="button" data-vit-seta="1" aria-label="Próximo destaque"></button>
+          </div>
         </div>
       </div>
     </section>

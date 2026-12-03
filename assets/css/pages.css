@@ -5,74 +5,92 @@
    HOME
    ========================================================= */
 
-/* ---------- hero: foto em moldura retangular ---------- */
-.hero { padding-block: clamp(1.75rem, 4vw, 3.25rem) clamp(3rem, 6vw, 5rem); }
-.hero-in {
-  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-  gap: clamp(2rem, 5vw, 5.5rem); align-items: end;
-  min-height: min(calc(100svh - var(--header-h) - 36px - 4rem), 860px);
+/* ---------- banner rotativo (seção "Banner rotativo (Slideshow)" do Ipanema) ---------- */
+.vitrine { padding-block: clamp(.75rem, 1.6vw, 1.25rem) clamp(2.5rem, 5vw, 4rem); }
+.vit-palco {
+  position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--areia);
+  /* as abas logo abaixo cabem na primeira tela, acima dos botões flutuantes */
+  height: clamp(420px, 44vw, 640px); max-height: max(400px, calc(100svh - var(--header-h) - 36px - 11rem));
+  touch-action: pan-y;
 }
-.hero-tit { font-size: clamp(3.4rem, 1.6rem + 6.6vw, 8.75rem); font-weight: 300; line-height: .9; letter-spacing: -0.045em; }
-.h-l1 { display: block; }
-.h-l2 { display: block; margin-top: .14em; font-size: .6em; line-height: 1; letter-spacing: -0.012em; color: var(--salvia-escura); }
-.hero-sub { margin-top: clamp(1.25rem, 2.5vw, 2rem); font-size: var(--t-lg); color: var(--texto-suave); max-width: 36ch; }
+.vit-slides { position: absolute; inset: 0; }
+.vit-slide {
+  position: absolute; inset: 0; isolation: isolate;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  padding: clamp(1.5rem, 5vw, 5rem);
+  opacity: 0; visibility: hidden; transition: opacity .9s var(--ease), visibility 0s linear .9s;
+}
+.vit-slide.ativo { z-index: 1; opacity: 1; visibility: visible; transition-delay: 0s; }
+/* foto e véu ficam atrás do texto; o véu garante a leitura sobre a foto */
+.vit-slide picture, .vit-slide::after { position: absolute; inset: 0; z-index: -1; }
+.vit-slide::after { content: ''; }
+.vit-slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 8s linear; }
+.vit-slide.ativo img { transform: none; }
+.tom-escuro::after { background: linear-gradient(90deg, rgba(29, 27, 25, .72) 0%, rgba(29, 27, 25, .4) 40%, rgba(29, 27, 25, 0) 70%); }
+.tom-claro::after { background: linear-gradient(90deg, rgba(243, 239, 232, .94) 0%, rgba(243, 239, 232, .62) 38%, rgba(243, 239, 232, 0) 64%); }
+.tom-cartao::after { background: linear-gradient(90deg, rgba(29, 27, 25, .22), rgba(29, 27, 25, 0) 55%); }
+
+.vit-txt { max-width: 35rem; }
+.tom-escuro .vit-txt, .tom-cartao .vit-txt { color: var(--branco); }
+.tom-cartao .vit-txt { max-width: 31rem; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--bordo); border-radius: var(--r-md); box-shadow: 0 30px 60px -30px rgba(29, 27, 25, .6); }
+.vit-tag { display: inline-block; padding: .3rem .8rem; border-radius: 999px; background: var(--carvao); color: var(--branco); font-size: var(--t-xs); font-weight: 500; letter-spacing: .02em; }
+.tom-escuro .vit-tag, .tom-cartao .vit-tag { background: rgba(251, 250, 247, .16); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.vit-tit { margin-top: 1rem; font-size: clamp(2.1rem, 1.1rem + 3vw, 4.5rem); font-weight: 300; line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+.tom-cartao .vit-tit { font-size: clamp(1.9rem, 1.1rem + 2.2vw, 3.4rem); }
+.vit-desc { margin-top: 1rem; max-width: 40ch; font-size: var(--t-lg); line-height: 1.45; opacity: .88; }
+.tom-claro .vit-desc { color: var(--texto-suave); opacity: 1; }
+.vit-preco { margin-top: .9rem; font-size: var(--t-sm); }
+.vit-preco strong { margin-right: .2rem; font-size: var(--t-lg); font-weight: 500; }
+.vit-cta { margin-top: clamp(1.25rem, 2.5vw, 1.75rem); }
+/* o slide inteiro leva ao destino do botão (no Ipanema, o link do slide) */
+.vit-cta::after { content: ''; position: absolute; inset: 0; }
+
+/* o texto do slide que entra sobe em sequência */
+@keyframes vitSurge { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.vit-slide.ativo .vit-txt > * { animation: vitSurge .8s var(--ease) both; }
+.vit-slide.ativo .vit-txt > :nth-child(2) { animation-delay: .08s; }
+.vit-slide.ativo .vit-txt > :nth-child(3) { animation-delay: .16s; }
+.vit-slide.ativo .vit-txt > :nth-child(4) { animation-delay: .24s; }
+.vit-slide.ativo .vit-txt > :nth-child(5) { animation-delay: .32s; }
+
+/* navegação: pausa, uma aba por destaque (a barra enche até o próximo) e setas */
+.vit-nav { display: flex; align-items: center; gap: clamp(.75rem, 2vw, 1.5rem); margin-top: .75rem; }
+.vit-pausa, .vit-seta { border: 1px solid var(--linha); }
+.vit-setas { display: flex; gap: .5rem; }
+.vit-abas { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.5rem, 1.5vw, 1.25rem); }
+.vit-aba { display: flex; flex-direction: column; justify-content: center; gap: .55rem; min-width: 0; min-height: 48px; text-align: left; font-size: var(--t-sm); color: var(--texto-suave); transition: color .2s; }
+.vit-aba:hover, .vit-aba[aria-selected="true"] { color: var(--texto); }
+.vit-aba-nome { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.vit-prog { display: block; height: 2px; border-radius: 2px; background: var(--linha); overflow: hidden; }
+.vit-prog i { display: block; height: 100%; background: var(--carvao); transform: scaleX(0); transform-origin: left center; }
+.vit-aba[aria-selected="true"] .vit-prog i { transform: scaleX(1); }
+@keyframes vitEnche { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.vitrine[data-auto="on"] .vit-aba[aria-selected="true"] .vit-prog i,
+.vitrine[data-auto="parado"] .vit-aba[aria-selected="true"] .vit-prog i { animation: vitEnche 7s linear both; }
+.vitrine[data-auto="parado"] .vit-aba[aria-selected="true"] .vit-prog i { animation-play-state: paused; }
+
+/* botões de ação usados também em outras páginas */
 .hero-ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
-.hero-nav { display: flex; align-items: center; gap: .25rem; margin-top: clamp(2.5rem, 6vw, 5rem); padding-top: 1rem; border-top: 1px solid var(--linha); max-width: 520px; }
-.hero-seta, .hero-pausa { border: 1px solid var(--linha); }
-.hero-pausa { margin-left: .5rem; }
-.hero-cont { min-width: 4.5rem; text-align: center; font-size: var(--t-sm); color: var(--texto-suave); }
-.hero-cont b { color: var(--texto); font-weight: 500; }
-.hero-leg { margin-left: .75rem; font-size: var(--t-sm); color: var(--texto-suave); }
 
-.hero-porta { position: relative; justify-self: end; width: min(100%, 580px); aspect-ratio: .76; max-height: calc(100svh - var(--header-h) - 7rem); min-height: 420px; }
-.porta-linha { position: absolute; top: -20px; left: -20px; right: 20px; bottom: 20px; border: 1.5px solid var(--salvia); border-radius: var(--r-lg); pointer-events: none; }
-.porta { position: absolute; inset: 0; border-radius: var(--r-lg); overflow: hidden; background: var(--areia); }
-.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s var(--ease); }
-.slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.07); transition: transform 7s linear; }
-.slide.ativo { opacity: 1; }
-.slide.ativo img { transform: scale(1); }
-.hero-card {
-  position: absolute; left: clamp(-3rem, -3vw, -1rem); bottom: clamp(1rem, 3vw, 2.25rem); z-index: 2;
-  display: flex; align-items: center; gap: .9rem; max-width: 310px; padding: .55rem 1rem .55rem .55rem;
-  background: rgba(251, 250, 247, .94); border-radius: var(--r-md);
-  box-shadow: 0 20px 44px -22px rgba(34, 32, 30, .6); font-size: var(--t-sm); line-height: 1.3;
-  transition: transform .3s var(--ease);
+@media (max-width: 700px) {
+  /* no celular, a imagem vertical do slide (campo "imagem para celular" do Ipanema) e o texto embaixo */
+  .vit-palco { height: auto; max-height: none; aspect-ratio: 4 / 5; }
+  .vit-slide { justify-content: flex-end; padding: 1.25rem; }
+  .tom-escuro::after { background: linear-gradient(0deg, rgba(29, 27, 25, .82) 0%, rgba(29, 27, 25, .5) 45%, rgba(29, 27, 25, 0) 75%); }
+  .tom-claro::after { background: linear-gradient(0deg, rgba(243, 239, 232, .96) 0%, rgba(243, 239, 232, .74) 48%, rgba(243, 239, 232, 0) 78%); }
+  .tom-cartao::after { background: none; }
+  .tom-cartao .vit-txt { padding: 1.25rem; }
+  .vit-tit { margin-top: .7rem; font-size: clamp(1.9rem, 1.2rem + 3.4vw, 2.6rem); }
+  .tom-cartao .vit-tit { font-size: clamp(1.6rem, 1.1rem + 3vw, 2.1rem); }
+  .vit-desc { margin-top: .6rem; font-size: var(--t-md); }
+  .vit-cta { margin-top: 1rem; }
+  .vit-abas { gap: .4rem; }
+  .vit-aba-nome { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .vit-prog { height: 3px; }
 }
-.hero-card:hover { transform: translateY(-3px); }
-.hero-card img { width: 64px; height: 80px; object-fit: cover; border-radius: 9px; background: var(--areia); flex: none; }
-.hero-card small { display: block; font-size: var(--t-xs); color: var(--texto-suave); }
-.hero-card b { display: block; margin-top: .2rem; font-weight: 500; }
-.hero-card .icon { margin-left: auto; }
-.hero .hero-card.troca { animation: cardTroca .7s var(--ease) both; }
-@keyframes cardTroca { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-
-/* entrada: a foto se revela de baixo para cima */
-/* animação CSS pura: não depende do JS, roda assim que a página pinta */
-@keyframes portaAbre { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes surge { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
-.hero .porta { animation: portaAbre 1.4s cubic-bezier(.7, 0, .2, 1) .1s both; }
-.hero .porta-linha { animation: aparece 1.1s ease .9s both; }
-.hero-card { animation: aparece .8s ease 1.1s both; }
-.hero .hero-tit, .hero .hero-sub, .hero .hero-ctas, .hero .hero-nav { animation: surge .9s var(--ease) both; }
-.hero .hero-tit { animation-delay: .2s; }
-.hero .hero-sub { animation-delay: .4s; }
-.hero .hero-ctas { animation-delay: .55s; }
-.hero .hero-nav { animation-delay: .7s; }
-
-@media (max-width: 900px) {
-  .hero-in { grid-template-columns: 1fr; min-height: 0; gap: 0; }
-  .hero-txt { display: contents; }
-  .hero-tit { order: 0; }
-  .hero-porta { order: 1; justify-self: stretch; width: auto; aspect-ratio: .86; max-height: 66svh; min-height: 340px; margin: 2.75rem 0 0 20px; }
-  .hero-sub { order: 2; }
-  .hero-ctas { order: 3; }
-  .hero-nav { order: 4; max-width: none; margin-top: 2rem; }
-  .hero-card { left: -12px; bottom: 14px; max-width: calc(100% - 24px); }
-}
-@media (max-width: 560px) {
-  .hero-leg { display: none; }
-  .hero-nav { justify-content: center; }
+@media (max-width: 480px) {
+  /* no celular, o título carrega a mensagem e a foto aparece mais */
+  .vit-desc, .vit-setas { display: none; }
 }
 
 /* ---------- benefícios ---------- */
@@ -426,6 +444,76 @@
 .inspira-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .inspira:hover .inspira-img img { transform: scale(1.03); }
 .inspira-txt { display: grid; gap: 1.1rem; justify-items: start; max-width: 30rem; }
+
+/* avaliações dos clientes (app de avaliações) */
+.compra-aval a { border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+.compra-aval a:hover { color: var(--texto); border-color: currentColor; }
+.compra-aval a b { color: var(--texto); font-weight: 500; }
+.estrelas .vazia { color: var(--linha); }
+.estrelas-media { position: relative; display: inline-flex; flex: none; color: #A5683F; }
+.estrelas-media > span { display: flex; gap: 2px; }
+.estrelas-media .vazias { color: var(--linha); }
+.estrelas-media .cheias { position: absolute; top: 0; left: 0; bottom: 0; overflow: hidden; }
+.estrelas-media svg { flex: none; }
+.estrelas-media.grande svg { width: 20px; height: 20px; }
+
+.avaliacoes { background: var(--areia-clara); scroll-margin-top: calc(var(--header-h) + 1rem); }
+.aval-in { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.aval-resumo { display: grid; gap: 1.5rem; justify-items: start; }
+.aval-media { display: flex; align-items: center; gap: 1rem; }
+.aval-media strong { font-size: var(--t-5xl); font-weight: 300; line-height: 1; letter-spacing: -0.03em; }
+.aval-media p { margin-top: .35rem; }
+.aval-barras { display: grid; gap: .15rem; width: 100%; }
+.aval-barra { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) 1.75rem; align-items: center; gap: .75rem; width: 100%; min-height: 36px; padding: 0 .5rem; border-radius: var(--r-sm); font-size: var(--t-sm); transition: background-color .2s; }
+.aval-barra:hover:not(:disabled), .aval-barra[aria-pressed="true"] { background: var(--cal); }
+.aval-barra:disabled { cursor: default; opacity: .5; }
+.aval-barra-rot { display: inline-flex; align-items: center; gap: .25rem; }
+.aval-barra-rot svg { color: #A5683F; }
+.aval-trilho { height: 6px; border-radius: 3px; background: var(--linha); overflow: hidden; }
+.aval-trilho i { display: block; height: 100%; border-radius: 3px; background: var(--carvao); }
+.aval-barra-q { text-align: right; color: var(--texto-suave); }
+.aval-recomenda { font-size: var(--t-sm); color: var(--texto-suave); }
+.aval-recomenda b { color: var(--texto); font-weight: 500; }
+
+.aval-form { display: grid; gap: .5rem; width: 100%; padding: 1.5rem; background: var(--cal); border-radius: var(--r-md); }
+.aval-campo-nota { margin: 0; padding: 0; border: 0; }
+.aval-campo-nota legend { padding: 0; font-size: var(--t-sm); font-weight: 500; }
+.aval-nota-input { display: flex; gap: .15rem; margin-top: .35rem; }
+.aval-nota-input label { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 6px; color: var(--linha); cursor: pointer; transition: color .15s; }
+.aval-nota-input input:focus-visible + label { outline: 2px solid var(--salvia-escura); outline-offset: 1px; }
+.aval-nota-input[data-ver="1"] label:nth-of-type(-n+1), .aval-nota-input[data-ver="2"] label:nth-of-type(-n+2),
+.aval-nota-input[data-ver="3"] label:nth-of-type(-n+3), .aval-nota-input[data-ver="4"] label:nth-of-type(-n+4),
+.aval-nota-input[data-ver="5"] label:nth-of-type(-n+5) { color: #A5683F; }
+.aval-rot { margin-top: .75rem; font-size: var(--t-sm); font-weight: 500; }
+.aval-form textarea.campo { min-height: 110px; padding: .75rem 1rem; resize: vertical; }
+.aval-form .btn { justify-self: start; margin-top: 1rem; }
+.aval-obrigado { padding: 1.25rem 1.5rem; background: var(--cal); border-radius: var(--r-md); font-size: var(--t-sm); }
+
+.aval-ferramentas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.aval-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.aval-ordem { display: flex; align-items: center; gap: .6rem; font-size: var(--t-sm); color: var(--texto-suave); }
+.aval-ordem .campo { width: auto; min-height: 40px; color: var(--texto); }
+.aval-status { margin-top: 1.25rem; }
+.aval-lista { margin-top: .5rem; }
+.aval { display: grid; gap: .6rem; padding-block: 1.75rem; border-top: 1px solid var(--linha); }
+.aval-topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.aval-topo time { font-size: var(--t-xs); color: var(--texto-suave); }
+.aval-titulo { font-size: var(--t-lg); font-weight: 500; letter-spacing: 0; }
+.aval-texto { max-width: 62ch; }
+.aval-variacao { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: var(--t-xs); color: var(--texto-suave); }
+.aval-foto { width: 96px; height: 120px; object-fit: cover; border-radius: var(--r-sm); background: var(--areia); }
+.aval-rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-top: .25rem; }
+.aval-autor { font-size: var(--t-sm); color: var(--texto-suave); }
+.aval-autor b { margin-right: .25rem; color: var(--texto); font-weight: 500; }
+.aval-util { min-height: 36px; padding: 0 .9rem; border: 1px solid var(--linha); border-radius: 999px; font-size: var(--t-xs); transition: border-color .2s, background-color .2s, color .2s; }
+.aval-util:hover { border-color: var(--carvao); }
+.aval-util[aria-pressed="true"] { background: var(--carvao); border-color: var(--carvao); color: var(--branco); }
+.aval-col [data-aval-mais] { margin-top: .5rem; }
+.aval-aviso { margin-top: 1.5rem; }
+@media (max-width: 900px) {
+  .aval-in { grid-template-columns: minmax(0, 1fr); }
+  .aval-resumo { max-width: 30rem; }
+}
 
 /* barra fixa de compra (só celular) */
 .barra-compra { display: none; }

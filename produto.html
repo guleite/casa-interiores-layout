@@ -39,9 +39,7 @@
           <div class="compra">
             <a class="compra-cat" data-cat href="categoria.html"></a>
             <h1 class="compra-tit" data-nome></h1>
-            <p class="compra-aval" data-ipanema="Avaliações" data-tipo="app">
-              <span class="estrelas" aria-hidden="true" data-estrelas></span><span>4,9 de 5 (23 avaliações)</span>
-            </p>
+            <p class="compra-aval" data-aval-topo data-ipanema="Nota média (app de avaliações)" data-tipo="app"></p>
 
             <div class="compra-preco">
               <p class="preco-linha"><s data-preco-antigo hidden></s> <strong data-preco></strong></p>
@@ -102,6 +100,11 @@
       </div>
     </section>
 
+    <!-- Avaliações dos clientes: app de avaliações da Loja de Aplicativos Nuvemshop (textos ilustrativos no protótipo) -->
+    <section class="sec avaliacoes" id="avaliacoes" aria-label="Avaliações dos clientes" data-ipanema="Avaliações dos clientes (app da Loja de Aplicativos Nuvemshop)" data-tipo="app">
+      <div class="wrap aval-in" data-avaliacoes></div>
+    </section>
+
     <!-- Ambiente da peça: muda a cada produto, então não é uma seção fixa do modelo -->
     <section class="sec" data-ipanema="Ambiente da peça (varia por produto: app ou HTML na descrição)" data-tipo="app">
       <div class="wrap">
@@ -139,5 +142,6 @@
   <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/product.js"></script>
+  <script src="assets/js/avaliacoes.js"></script>
 </body>
 </html>
