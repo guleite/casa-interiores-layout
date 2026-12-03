@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
     st.cor = b.getAttribute('data-cor');
     $$('[data-cor]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
     $('[data-cor-nome]').textContent = st.cor;
-    atualizaWhats();
+    atualizaWhats(); atualizaKit(false);
   });
 
   // tamanho (variação "Tamanho")
@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function () {
       st.tam = b.getAttribute('data-tam');
       $$('[data-tam]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
       $('[data-tam-nome]').textContent = st.tam;
-      atualizaWhats();
+      atualizaWhats(); atualizaKit(false);
     });
   }
 
@@ -157,6 +157,86 @@ document.addEventListener('DOMContentLoaded', function () {
     ? '<span>' + I.martelo + '</span>Feito na nossa fábrica, com medida e tecido sob encomenda'
     : '<span>' + I.caminhao + '</span>Frete grátis no DF em compras acima de R$ 1.500';
   $$('[data-icone]').forEach(function (el) { el.innerHTML = I[el.getAttribute('data-icone')]; });
+
+  /* ---------- compre junto: o produto e duas peças que o completam, com desconto nelas ----------
+     Na loja real: app de compre junto da Loja de Aplicativos Nuvemshop. */
+  var pctKit = CI.compreJunto.desconto;
+  var kitIds = (CI.compreJunto.pares[p.id] || []).filter(function (id) { return id !== p.id && CI.byId(id); });
+  if (kitIds.length < 2) { // produto sem par definido: peças mais baratas do mesmo ambiente, de outras categorias
+    CI.products.filter(function (x) {
+      return x.id !== p.id && x.categoria !== p.categoria && x.preco < p.preco && kitIds.indexOf(x.id) < 0 &&
+        x.ambientes.some(function (a) { return p.ambientes.indexOf(a) > -1; });
+    }).sort(function (a, b) { return a.preco - b.preco; }).forEach(function (x) { if (kitIds.length < 2) kitIds.push(x.id); });
+  }
+  var kit = [p].concat(kitIds.map(CI.byId));
+  var precoKit = function (x) { return Math.round(x.preco * (100 - pctKit)) / 100; };
+  var cj = $('[data-compre-junto]');
+  cj.innerHTML =
+    '<div class="cj-cab"><h2 class="cj-tit" id="cj-tit">Compre junto</h2>' +
+      '<p>Peças que completam esta escolha, com <b>' + pctKit + '% de desconto</b> quando vão junto.</p></div>' +
+    '<div class="cj-corpo"><ul class="cj-itens">' + kit.map(function (x, i) {
+      var este = i === 0, link = 'produto.html?id=' + x.id;
+      return '<li class="cj-item" data-cj-item="' + x.id + '">' +
+        '<div class="cj-foto">' +
+          (este ? '' : '<a href="' + link + '" tabindex="-1" aria-hidden="true">') + '<img src="' + CI.img(x.imgs[0], 400, 400) + '" alt="" loading="lazy" width="400" height="400">' + (este ? '' : '</a>') +
+          '<label class="cj-marca"><input class="cj-check" type="checkbox" checked data-cj="' + x.id + '" aria-label="Levar ' + esc(x.nome) + ' no conjunto"></label>' +
+        '</div>' +
+        '<div class="cj-info"><p class="cj-nome">' + (este ? '<b>Este item:</b> ' + esc(x.nome) : '<a href="' + link + '">' + esc(x.nome) + '</a>') + '</p>' +
+          (este ? '<p class="cj-var" data-cj-var></p>' : '') +
+          '<p class="cj-preco" data-cj-preco="' + x.id + '"></p></div></li>';
+    }).join('') + '</ul>' +
+    '<div class="cj-resumo">' +
+      '<p class="cj-de" data-cj-de></p>' +
+      '<p class="cj-total-rot" data-cj-rot></p>' +
+      '<p class="cj-total" data-cj-total></p>' +
+      '<p class="cj-economia" data-cj-economia></p>' +
+      '<p class="muted small" data-cj-cond></p>' +
+      '<button class="btn btn-escuro btn-bloco" type="button" data-cj-add></button>' +
+      '<p class="sr-only" aria-live="polite" data-cj-status></p>' +
+    '</div></div>';
+
+  function atualizaKit(anuncia) {
+    var marcados = $$('[data-cj]', cj).filter(function (c) { return c.checked; }).map(function (c) { return CI.byId(c.getAttribute('data-cj')); });
+    var comPrincipal = marcados.indexOf(p) > -1, n = marcados.length;
+    var preco = function (x) { return x !== p && comPrincipal ? precoKit(x) : x.preco; };
+    var de = marcados.reduce(function (s, x) { return s + x.preco; }, 0);
+    var total = Math.round(marcados.reduce(function (s, x) { return s + preco(x); }, 0) * 100) / 100;
+    var eco = Math.round((de - total) * 100) / 100;
+    $('[data-cj-var]', cj).textContent = [st.cor, st.tam].filter(Boolean).join(', ');
+    kit.forEach(function (x, i) {
+      var dentro = marcados.indexOf(x) > -1;
+      $('[data-cj-item="' + x.id + '"]', cj).classList.toggle('fora', !dentro);
+      $('[data-cj-preco="' + x.id + '"]', cj).innerHTML = i > 0 && comPrincipal
+        ? '<s><span class="sr-only">De </span>' + CI.money(x.preco) + '</s><strong><span class="sr-only">por </span>' + CI.money(precoKit(x)) + '</strong><span class="cj-off">−' + pctKit + '%</span>'
+        : '<strong>' + CI.money(x.preco) + '</strong>';
+    });
+    var desc = $('[data-cj-de]', cj);
+    desc.hidden = !eco;
+    desc.innerHTML = '<span>Preço das ' + n + ' peças separadas</span><s>' + CI.money(de) + '</s>';
+    $('[data-cj-rot]', cj).textContent = n > 1 ? 'Comprando junto' : n === 1 ? 'Preço' : 'Nenhuma peça escolhida';
+    $('[data-cj-total]', cj).textContent = CI.money(total);
+    var ecoEl = $('[data-cj-economia]', cj);
+    ecoEl.classList.toggle('aviso', !eco);
+    ecoEl.textContent = eco ? 'Você economiza ' + CI.money(eco) : (n && !comPrincipal ? 'O desconto de ' + pctKit + '% vale ao levar junto com ' + p.nome + '.' : '');
+    ecoEl.hidden = !ecoEl.textContent;
+    var cond = $('[data-cj-cond]', cj);
+    cond.textContent = n ? 'ou 10x de ' + CI.money(CI.parcela(total)) + ' sem juros, ou ' + CI.money(CI.pix(total)) + ' no Pix' : 'Marque as peças que quer levar.';
+    var add = $('[data-cj-add]', cj);
+    add.disabled = !n;
+    add.textContent = n > 1 ? 'Adicionar as ' + n + ' ao carrinho' : 'Adicionar ao carrinho';
+    if (anuncia) $('[data-cj-status]', cj).textContent = n ? 'Conjunto com ' + (n === 1 ? '1 peça' : n + ' peças') + ': ' + CI.money(total) + (eco ? ', economia de ' + CI.money(eco) : '') + '.' : 'Nenhuma peça escolhida.';
+  }
+  cj.addEventListener('change', function (e) { if (e.target.matches('[data-cj]')) atualizaKit(true); });
+  $('[data-cj-add]', cj).addEventListener('click', function () {
+    var marcados = $$('[data-cj]', cj).filter(function (c) { return c.checked; }).map(function (c) { return c.getAttribute('data-cj'); });
+    var comPrincipal = marcados.indexOf(p.id) > -1;
+    marcados.forEach(function (id) {
+      if (id === p.id) Cart.add(p.id, { cor: st.cor, tamanho: st.tam, qtd: 1 });
+      else Cart.add(id, comPrincipal ? { kitDe: p.id, kitPct: pctKit } : {});
+    });
+    UI.openCart();
+  });
+  atualizaKit(false);
 
   /* ---------- descrição e sanfonas ---------- */
   $('[data-descricao]').textContent = p.descricao;
@@ -225,10 +305,12 @@ document.addEventListener('DOMContentLoaded', function () {
   $('[data-inspira-tit]').textContent = amb.nome;
   $('[data-inspira-desc]').textContent = amb.texto + ' Veja as peças que montam este ambiente.';
 
-  /* ---------- complete o ambiente: mesmo ambiente, de preferência outra categoria ---------- */
-  var cand = CI.products.filter(function (x) { return x.id !== p.id && x.ambientes.some(function (a) { return p.ambientes.indexOf(a) > -1; }); })
+  /* ---------- complete o ambiente: mesmo ambiente, de preferência outra categoria ----------
+     (sem repetir as peças que já aparecem no compre junto) */
+  var livre = function (x) { return x.id !== p.id && kitIds.indexOf(x.id) < 0; };
+  var cand = CI.products.filter(function (x) { return livre(x) && x.ambientes.some(function (a) { return p.ambientes.indexOf(a) > -1; }); })
     .sort(function (a, b) { return (a.categoria === p.categoria) - (b.categoria === p.categoria); })
-    .concat(CI.products.filter(function (x) { return x.id !== p.id; }));
+    .concat(CI.products.filter(livre));
   var rel = [], vistas = {};
   cand.forEach(function (x) { if (rel.length < 4 && !vistas[x.categoria]) { vistas[x.categoria] = 1; rel.push(x); } }); // uma por categoria
   cand.forEach(function (x) { if (rel.length < 4 && rel.indexOf(x) < 0) rel.push(x); });

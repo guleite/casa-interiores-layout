@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('[data-r-desc]').textContent = '− ' + CI.money(desc);
     $('[data-r-frete]').textContent = frete === null ? 'Calcule abaixo' : (frete ? CI.money(frete) : 'Grátis');
     $('[data-r-total]').textContent = CI.money(total);
-    $('[data-r-cond]').textContent = 'ou ' + CI.money(CI.pix(sub - desc) + (frete || 0)) + ' no Pix, ou 10x de ' + CI.money(total / 10) + ' sem juros no cartão';
+    $('[data-r-cond]').textContent = 'ou ' + CI.money(CI.pix(sub - desc) + (frete || 0)) + ' no Pix, ou 10x de ' + CI.money(CI.parcela(total)) + ' sem juros no cartão';
   }
 
   function sugestoes() {

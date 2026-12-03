@@ -172,6 +172,10 @@ details[open] .dr-link svg { transform: rotate(180deg); }
 .item-opts { font-size: var(--t-sm); color: var(--texto-suave); }
 .item-linha { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .75rem; }
 .item-preco { font-weight: 500; }
+.item-precos { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0 .45rem; }
+.item-precos s { font-size: var(--t-xs); color: var(--texto-suave); }
+.item-kit { margin-top: .3rem; font-size: var(--t-xs); font-weight: 500; color: var(--salvia-escura); }
+.item-kit-off { font-weight: 400; color: var(--texto-suave); }
 .item-rm { display: inline-flex; align-items: center; gap: .3rem; margin-top: .6rem; font-size: var(--t-xs); color: var(--texto-suave); }
 .item-rm:hover { color: var(--bordo); }
 .qtd { display: inline-flex; align-items: center; border: 1px solid var(--linha); border-radius: 999px; background: var(--branco); }

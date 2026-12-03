@@ -39,7 +39,13 @@
     try { raw = localStorage.getItem(KEY); v = JSON.parse(raw); } catch (e) { v = null; }
     if (!Array.isArray(v)) return [];
     var limpo = v.filter(function (it) { return it && typeof it === 'object' && CI.byId(it.id); })
-      .map(function (it) { return { id: it.id, cor: it.cor == null ? null : String(it.cor), tamanho: it.tamanho == null ? null : String(it.tamanho), qtd: Math.max(1, parseInt(it.qtd, 10) || 1) }; });
+      .map(function (it) {
+        var o = { id: it.id, cor: it.cor == null ? null : String(it.cor), tamanho: it.tamanho == null ? null : String(it.tamanho), qtd: Math.max(1, parseInt(it.qtd, 10) || 1) };
+        // item do "compre junto": guarda com qual produto foi comprado e o desconto do conjunto
+        var pct = parseInt(it.kitPct, 10);
+        if (it.kitDe && CI.byId(it.kitDe) && pct > 0 && pct <= 50) { o.kitDe = String(it.kitDe); o.kitPct = pct; }
+        return o;
+      });
     var json = JSON.stringify(limpo);
     if (json !== raw) { try { localStorage.setItem(KEY, json); } catch (e) {} }
     return limpo;
@@ -54,18 +60,29 @@
       var cor = o.cor || (p.cores && p.cores[0] ? p.cores[0].nome : null);
       var tam = o.tamanho || (p.tamanhos ? p.tamanhos[0] : null);
       var qtd = Math.max(1, parseInt(o.qtd, 10) || 1);
+      var kitDe = o.kitDe && CI.byId(o.kitDe) && o.kitPct > 0 ? o.kitDe : null;
       var a = read();
       for (var i = 0; i < a.length; i++) {
-        if (a[i].id === id && a[i].cor === cor && a[i].tamanho === tam) { a[i].qtd += qtd; write(a); return; }
+        if (a[i].id === id && a[i].cor === cor && a[i].tamanho === tam && (a[i].kitDe || null) === kitDe) { a[i].qtd += qtd; write(a); return; }
       }
-      a.push({ id: id, cor: cor, tamanho: tam, qtd: qtd });
+      var novo = { id: id, cor: cor, tamanho: tam, qtd: qtd };
+      if (kitDe) { novo.kitDe = kitDe; novo.kitPct = o.kitPct; }
+      a.push(novo);
       write(a);
+    },
+    // o desconto do "compre junto" só vale enquanto o produto principal estiver no carrinho
+    kitAtivo: function (it, lista) {
+      return !!it.kitDe && (lista || read()).some(function (x) { return x.id === it.kitDe && !x.kitDe; });
+    },
+    precoUnit: function (it, lista) {
+      var p = CI.byId(it.id);
+      return Cart.kitAtivo(it, lista) ? Math.round(p.preco * (100 - it.kitPct)) / 100 : p.preco;
     },
     setQty: function (i, q) { var a = read(); if (!a[i]) return; a[i].qtd = Math.max(1, parseInt(q, 10) || 1); write(a); },
     remove: function (i) { var a = read(); a.splice(i, 1); write(a); },
     clear: function () { write([]); },
     count: function () { return Cart.items().reduce(function (s, it) { return s + it.qtd; }, 0); },
-    subtotal: function () { return Cart.items().reduce(function (s, it) { return s + CI.byId(it.id).preco * it.qtd; }, 0); },
+    subtotal: function () { var a = read(); return Math.round(a.reduce(function (s, it) { return s + Cart.precoUnit(it, a) * it.qtd; }, 0) * 100) / 100; },
     onChange: function (fn) { listeners.push(fn); }
   };
   window.addEventListener('storage', function (e) { if (e.key === KEY) listeners.forEach(function (f) { f(); }); });
@@ -282,17 +299,21 @@
       '<div class="barra"><span style="width:' + pct + '%"></span></div></div>';
   }
   function linhaItem(it, i, grande) {
-    var p = CI.byId(it.id);
+    var p = CI.byId(it.id), lista = Cart.items(), ativo = Cart.kitAtivo(it, lista), unit = Cart.precoUnit(it, lista);
     var opts = [it.cor, it.tamanho].filter(Boolean).join(' · ');
+    var kit = it.kitDe ? CI.byId(it.kitDe) : null;
+    var kitTxt = !kit ? '' : ativo
+      ? '<p class="item-kit">Compre junto: ' + it.kitPct + '% de desconto</p>'
+      : '<p class="item-kit item-kit-off">Desconto de ' + it.kitPct + '% ao levar junto com ' + esc(kit.nome) + '</p>';
     return '<li class="item' + (grande ? ' item-g' : '') + '">' +
       '<a href="produto.html?id=' + p.id + '" class="item-img"><img src="' + CI.img(p.imgs[0], 240, 300) + '" alt="' + esc(p.nome) + '" width="120" height="150"></a>' +
       '<div class="item-info"><a href="produto.html?id=' + p.id + '" class="item-nome">' + esc(p.nome) + '</a>' +
-        (opts ? '<p class="item-opts">' + esc(opts) + '</p>' : '') +
+        (opts ? '<p class="item-opts">' + esc(opts) + '</p>' : '') + kitTxt +
         '<div class="item-linha"><div class="qtd" role="group" aria-label="Quantidade">' +
           '<button type="button" data-qtd="-1" data-i="' + i + '" aria-label="Diminuir">' + I.menos + '</button>' +
           '<span aria-live="polite">' + it.qtd + '</span>' +
           '<button type="button" data-qtd="1" data-i="' + i + '" aria-label="Aumentar">' + I.mais + '</button></div>' +
-          '<strong class="item-preco">' + CI.money(p.preco * it.qtd) + '</strong></div>' +
+          '<span class="item-precos">' + (ativo ? '<s><span class="sr-only">De </span>' + CI.money(p.preco * it.qtd) + '</s>' : '') + '<strong class="item-preco">' + (ativo ? '<span class="sr-only">por </span>' : '') + CI.money(Math.round(unit * it.qtd * 100) / 100) + '</strong></span></div>' +
         '<button type="button" class="item-rm" data-rm="' + i + '">' + I.lixo + 'Remover</button>' +
       '</div></li>';
   }

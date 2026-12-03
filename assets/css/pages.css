@@ -445,6 +445,53 @@
 .inspira:hover .inspira-img img { transform: scale(1.03); }
 .inspira-txt { display: grid; gap: 1.1rem; justify-items: start; max-width: 30rem; }
 
+/* compre junto (app): produto + duas peças, com o total e a economia do conjunto */
+.cj { padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--branco); border: 1px solid var(--linha); border-radius: var(--r-lg); }
+.cj-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+.cj-tit { font-size: var(--t-3xl); font-weight: 300; letter-spacing: -0.02em; }
+.cj-cab p { font-size: var(--t-sm); color: var(--texto-suave); }
+.cj-cab b { color: var(--texto); font-weight: 500; }
+.cj-corpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 300px); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.cj-itens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem; }
+.cj-item { display: grid; gap: .8rem; align-content: start; min-width: 0; }
+.cj-foto { position: relative; aspect-ratio: 1; }
+.cj-foto img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-md); background: var(--areia); transition: opacity .2s; }
+/* o "+" entre as peças */
+.cj-item + .cj-item .cj-foto::before { content: '+'; position: absolute; top: 50%; left: -1.375rem; transform: translate(-50%, -50%); font-size: 1.6rem; font-weight: 300; line-height: 1; color: var(--texto-suave); }
+.cj-marca { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.cj-check { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin: 0; border: 1.5px solid var(--carvao); border-radius: 7px; background: var(--branco) center / 14px no-repeat; cursor: pointer; transition: background-color .15s, border-color .15s; }
+.cj-check:checked { border-color: var(--salvia-escura); background-color: var(--salvia-escura); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBFAF7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.cj-check:focus-visible { outline: 2px solid var(--salvia-escura); outline-offset: 2px; }
+.cj-item.fora .cj-foto img { opacity: .4; }
+.cj-item.fora .cj-info { opacity: .55; }
+.cj-nome { font-size: var(--t-sm); line-height: 1.4; }
+.cj-nome b { font-weight: 500; }
+.cj-nome a { border-bottom: 1px solid transparent; transition: border-color .2s; }
+.cj-nome a:hover { border-color: currentColor; }
+.cj-var { margin-top: .15rem; font-size: var(--t-xs); color: var(--texto-suave); }
+.cj-preco { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .5rem; margin-top: .4rem; }
+.cj-preco s { font-size: var(--t-xs); color: var(--texto-suave); }
+.cj-preco strong { font-weight: 500; }
+.cj-off { padding: 1px 8px; border-radius: 999px; background: var(--bordo); color: var(--branco); font-size: var(--t-xs); font-weight: 500; }
+.cj-resumo { display: grid; gap: .35rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); background: var(--cal); border-radius: var(--r-md); }
+.cj-de { display: flex; justify-content: space-between; gap: 1rem; font-size: var(--t-sm); color: var(--texto-suave); }
+.cj-total-rot { margin-top: .4rem; font-size: var(--t-sm); }
+.cj-total { font-size: var(--t-3xl); font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; }
+.cj-economia { font-size: var(--t-sm); font-weight: 500; color: var(--salvia-escura); }
+.cj-economia.aviso { font-weight: 400; color: var(--texto-suave); }
+.cj-resumo .btn { margin-top: .9rem; white-space: normal; text-align: center; }
+.cj-resumo .btn:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 1100px) {
+  .cj-corpo { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  /* no celular, as peças viram linhas: foto pequena e texto ao lado */
+  .cj-itens { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .cj-item { grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 1rem; }
+  .cj-item + .cj-item .cj-foto::before { top: -.875rem; left: 50%; font-size: 1.3rem; }
+  .cj-marca { top: -8px; right: -8px; }
+}
+
 /* avaliações dos clientes (app de avaliações) */
 .compra-aval a { border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
 .compra-aval a:hover { color: var(--texto); border-color: currentColor; }

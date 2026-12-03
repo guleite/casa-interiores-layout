@@ -167,9 +167,35 @@
   };
   var subs = { almofadas: 'Almofadas', quadros: 'Quadros', vasos: 'Vasos e objetos', tapetes: 'Tapetes', cortinas: 'Cortinas' };
 
+  /* Compre junto: as duas peças que completam cada produto (na loja real, montadas no app de compre junto)
+     e o desconto que elas ganham quando vão junto com o produto principal. */
+  var compreJunto = {
+    desconto: 15,
+    pares: {
+      'sofa-ipe': ['almofadas-terra', 'tapete-juta'],
+      'sofa-jatoba': ['almofadas-terra', 'mesa-lateral-baru'],
+      'sofa-paranoa': ['mesa-centro-lago', 'almofadas-terra'],
+      'poltrona-nuvem': ['mesa-lateral-baru', 'luminaria-cupula'],
+      'poltrona-buriti': ['mesa-lateral-baru', 'abajur-barro'],
+      'poltrona-pequi': ['luminaria-cupula', 'almofadas-terra'],
+      'cadeira-sucupira': ['mesa-alvorada', 'vasos-ceramica'],
+      'mesa-alvorada': ['cadeira-sucupira', 'vasos-ceramica'],
+      'aparador-noroeste': ['vasos-ceramica', 'quadro-arcos'],
+      'mesa-centro-lago': ['vasos-ceramica', 'tapete-juta'],
+      'mesa-lateral-baru': ['abajur-barro', 'vasos-ceramica'],
+      'luminaria-cupula': ['poltrona-buriti', 'mesa-lateral-baru'],
+      'abajur-barro': ['mesa-lateral-baru', 'vasos-ceramica'],
+      'tapete-juta': ['mesa-centro-lago', 'almofadas-terra'],
+      'cortina-linho': ['almofadas-terra', 'tapete-juta'],
+      'almofadas-terra': ['vasos-ceramica', 'quadro-arcos'],
+      'vasos-ceramica': ['quadro-arcos', 'almofadas-terra'],
+      'quadro-arcos': ['vasos-ceramica', 'aparador-noroeste']
+    }
+  };
+
   window.CI = {
     P: P, img: img, money: money, pix: pix, parcela: parcela,
-    products: products, categories: categories, ambientes: ambientes, colecoes: colecoes, subs: subs,
+    products: products, categories: categories, ambientes: ambientes, colecoes: colecoes, subs: subs, compreJunto: compreJunto,
     byId: byId, catName: catName, ambName: ambName, frete: frete,
     whatsapp: 'https://wa.me/5561981957946',
     freteGratis: 1500
