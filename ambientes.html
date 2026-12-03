@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- protótipo de apresentação: fora dos buscadores para não concorrer com a loja real -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ambientes — Casa Interiores e Design</title>
+  <meta name="description" content="Sala de estar, sala de jantar, quarto e home office montados pela equipe de design da Casa Interiores. Compre as peças de cada ambiente.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="ambientes">
+  <div data-site-header></div>
+
+  <main id="conteudo">
+    <!-- Título da página -->
+    <section class="cat-topo" data-ipanema="Título da página" data-tipo="secao">
+      <div class="wrap">
+        <nav class="migalhas" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><span aria-current="page">Ambientes</span></nav>
+        <div class="cat-cab">
+          <h1 class="cat-tit">Ambientes</h1>
+          <p class="cat-desc">Quatro ambientes montados pela nossa equipe de design. Leve uma peça ou o conjunto inteiro.</p>
+        </div>
+        <nav class="chips cat-chips" aria-label="Ir para o ambiente" data-amb-atalhos></nav>
+      </div>
+    </section>
+
+    <!-- Um bloco por ambiente: Imagem com texto + Produtos em destaque -->
+    <div data-amb-blocos></div>
+
+    <!-- Imagem com texto: projeto de interiores -->
+    <section class="sec" data-ipanema="Imagem com texto" data-tipo="secao">
+      <div class="wrap">
+        <div class="projeto on-dark">
+          <div class="projeto-txt">
+            <h2 class="h-sec">Quer ajuda para montar o seu?</h2>
+            <p class="lead">Nossa equipe de design de interiores visita o espaço, escolhe as peças com você e acompanha a entrega até a última almofada.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-claro" href="https://wa.me/5561981957946?text=Ol%C3%A1!%20Quero%20ajuda%20para%20montar%20um%20ambiente." target="_blank" rel="noopener">Conversar com a equipe</a>
+              <a class="link" href="sobre.html#design">Como funciona</a>
+            </div>
+          </div>
+          <div class="projeto-img moldura"><img data-src-id="bordoMood" data-w="900" data-h="1100" alt="Detalhe de sala com poltrona em veludo bordô" loading="lazy" width="900" height="1100"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/ambientes.js"></script>
+</body>
+</html>

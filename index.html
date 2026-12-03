@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- protótipo de apresentação: fora dos buscadores para não concorrer com a loja real -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Casa Interiores e Design — Móveis e decoração em Brasília</title>
+  <meta name="description" content="Móveis, tapetes, cortinas e objetos de decoração em Brasília. Sofás feitos na nossa fábrica. Loja em Vicente Pires.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="home">
+  <div data-site-header></div>
+
+  <main id="conteudo">
+    <!-- 1. Banner rotativo (Slideshow) -->
+    <section class="hero" data-ipanema="Banner rotativo (Slideshow) + CSS da seção" data-tipo="secao">
+      <div class="wrap hero-in">
+        <div class="hero-txt">
+          <h1 class="hero-tit"><span class="h-l1">Entre.</span> <span class="h-l2 serif">Sinta-se em casa.</span></h1>
+          <p class="hero-sub">Móveis, tapetes, cortinas e objetos escolhidos para casas de Brasília. E sofás feitos na nossa própria fábrica.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-escuro" href="categoria.html">Comprar agora</a>
+            <a class="btn btn-linha" href="ambientes.html">Ver ambientes</a>
+          </div>
+          <div class="hero-nav">
+            <button class="ic-btn hero-seta" type="button" data-hero="-1" aria-label="Slide anterior"></button>
+            <span class="hero-cont" aria-live="off"><b data-hero-n>1</b> de 3</span>
+            <button class="ic-btn hero-seta" type="button" data-hero="1" aria-label="Próximo slide"></button>
+            <button class="ic-btn hero-pausa" type="button" data-hero-pausa aria-pressed="false" aria-label="Pausar a troca automática das fotos"></button>
+            <p class="hero-leg" data-hero-leg></p>
+          </div>
+        </div>
+        <div class="hero-porta">
+          <div class="porta-linha" aria-hidden="true"></div>
+          <div class="porta" data-hero-slides></div>
+          <a class="hero-card" href="#" data-hero-card></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Ícone com texto -->
+    <section class="beneficios" data-ipanema="Ícone com texto" data-tipo="secao">
+      <div class="wrap ben-grid" data-beneficios></div>
+    </section>
+
+    <!-- 3. Banners em carrossel: categorias -->
+    <section class="sec cats" data-ipanema="Banners (carrossel)" data-tipo="secao">
+      <div class="wrap">
+        <div class="sec-cab">
+          <h2 class="h-sec">Comprar por categoria</h2>
+          <div class="setas">
+            <button class="ic-btn seta-btn" type="button" data-trilho-btn="-1" aria-label="Categorias anteriores"></button>
+            <button class="ic-btn seta-btn" type="button" data-trilho-btn="1" aria-label="Próximas categorias"></button>
+          </div>
+        </div>
+      </div>
+      <div class="trilho" data-trilho></div>
+    </section>
+
+    <!-- 4. Editorial de texto -->
+    <section class="sec manifesto" data-ipanema="Editorial de texto" data-tipo="secao">
+      <div class="wrap man-in">
+        <div class="man-traco" aria-hidden="true"></div>
+        <div>
+          <p class="man-txt">A Casa Interiores nasceu em Vicente Pires para ajudar você a montar <em class="serif">ambientes</em> com a sua cara. Escolhemos cada peça pensando em como ela vai viver na sua casa: o sofá que reúne a família, a luz certa para ler, a mesa que recebe os amigos.</p>
+          <a class="link" href="sobre.html">Conheça a nossa história</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Produtos em destaque: lançamentos -->
+    <section class="sec sec-topo0" data-ipanema="Produtos em destaque (novidades)" data-tipo="secao">
+      <div class="wrap">
+        <div class="sec-cab">
+          <h2 class="h-sec">Chegaram agora</h2>
+          <a class="link" href="categoria.html?selo=Novo">Ver todos os lançamentos</a>
+        </div>
+        <div class="grade" data-grade="novos"></div>
+      </div>
+    </section>
+
+    <!-- 6. Coleção em destaque -->
+    <section class="cerrado on-dark" id="cerrado" data-ipanema="Imagem com texto + CSS da seção" data-tipo="secao">
+      <div class="wrap">
+        <p class="cer-sobre">Coleção</p>
+        <h2 class="cer-tit" aria-label="Coleção Cerrado">Cerrado</h2>
+        <div class="cer-in">
+          <figure class="cer-img"><img data-src-id="cerrado" data-w="1400" data-h="1000" alt="Sofá curvo em tom café num ambiente escuro" loading="lazy"></figure>
+          <div class="cer-txt">
+            <p>Tons de terra, oliva e madeira escura, inspirados na paisagem que cerca Brasília. Peças de linhas baixas, couro natural e veludo encorpado, para salas que pedem aconchego.</p>
+            <a class="btn btn-claro" href="categoria.html?colecao=cerrado">Ver a coleção</a>
+            <ul class="cer-prods" data-cerrado data-ipanema="Produtos em destaque" data-tipo="secao"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Banners em grade: ambientes -->
+    <section class="sec" data-ipanema="Banners (grade)" data-tipo="secao">
+      <div class="wrap">
+        <div class="sec-cab">
+          <h2 class="h-sec">Inspire-se por ambiente</h2>
+          <p>Combinações montadas com peças da loja. Leve o ambiente inteiro ou só o que estava faltando.</p>
+        </div>
+        <div class="amb-grid" data-amb></div>
+      </div>
+    </section>
+
+    <!-- 8. Produtos em destaque: mais vendidos -->
+    <section class="sec sec-topo0" data-ipanema="Produtos em destaque (mais vendidos)" data-tipo="secao">
+      <div class="wrap">
+        <div class="sec-cab">
+          <h2 class="h-sec">Os mais escolhidos</h2>
+          <a class="link" href="categoria.html">Ver todos os produtos</a>
+        </div>
+        <div class="grade" data-grade="vendidos"></div>
+      </div>
+    </section>
+
+    <!-- 9. Imagem com texto: fábrica -->
+    <section class="sec fabrica" id="fabrica" data-ipanema="Imagem com texto" data-tipo="secao">
+      <div class="wrap fab-in">
+        <figure class="fab-img"><img data-src-id="fabrica" data-w="1200" data-h="1400" alt="Estofador trabalhando em um sofá na fábrica" loading="lazy"></figure>
+        <div class="fab-txt">
+          <h2 class="h-sec">Sofás feitos na nossa fábrica, do seu jeito</h2>
+          <p class="lead">Estrutura em madeira tratada, espuma de alta densidade e o tecido que você escolher. Fazemos sob medida para o espaço da sua casa.</p>
+          <ol class="passos">
+            <li><span>1</span><div><h3>Escolha o modelo</h3><p>Na loja ou pelo site, a partir dos nossos desenhos.</p></div></li>
+            <li><span>2</span><div><h3>Defina medidas e tecido</h3><p>Levamos as amostras e conferimos o espaço com você.</p></div></li>
+            <li><span>3</span><div><h3>Produzimos e entregamos</h3><p>Em média 30 dias, com entrega e montagem no DF.</p></div></li>
+          </ol>
+          <a class="btn btn-salvia" href="https://wa.me/5561981957946?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20sof%C3%A1%20sob%20medida." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Banners em grade: materiais -->
+    <section class="sec materiais" data-ipanema="Banners (grade)" data-tipo="secao">
+      <div class="wrap">
+        <div class="sec-cab">
+          <h2 class="h-sec">Do que as peças são feitas</h2>
+          <p>Materiais naturais e honestos, escolhidos pelo jeito como envelhecem.</p>
+        </div>
+        <ul class="mat-grid" data-materiais></ul>
+      </div>
+    </section>
+
+    <!-- 11. Depoimentos -->
+    <section class="sec depo" data-ipanema="Depoimentos (textos ilustrativos)" data-tipo="secao">
+      <div class="wrap">
+        <div class="sec-cab"><h2 class="h-sec">Quem já levou para casa</h2></div>
+        <div class="depo-grid" data-depo></div>
+      </div>
+    </section>
+
+    <!-- 12. Feed do Instagram -->
+    <section class="sec insta" data-ipanema="Feed do Instagram" data-tipo="secao">
+      <div class="wrap">
+        <div class="sec-cab">
+          <h2 class="h-sec">@casa.interioresedesign</h2>
+          <a class="link" href="https://www.instagram.com/casa.interioresedesign/" target="_blank" rel="noopener">Seguir no Instagram</a>
+        </div>
+        <ul class="insta-grid" data-insta></ul>
+      </div>
+    </section>
+
+    <!-- 13. Imagem com texto: loja física -->
+    <section class="sec sec-topo0" id="loja" data-ipanema="Imagem com texto" data-tipo="secao">
+      <div class="wrap">
+        <div class="loja">
+          <div class="loja-txt">
+            <h2 class="h-sec">Venha ver de perto</h2>
+            <p class="lead">Na loja de Vicente Pires os sofás, poltronas e tapetes ficam expostos para você sentar, tocar os tecidos e conversar com quem entende de decoração.</p>
+            <dl class="loja-info">
+              <div><dt>Endereço</dt><dd>Vicente Pires, Brasília (DF)</dd></div>
+              <div><dt>Horário</dt><dd>Segunda a sábado</dd></div>
+            </dl>
+            <div class="hero-ctas">
+              <a class="btn btn-escuro" href="https://www.google.com/maps/search/Casa+Interiores+e+Design+Vicente+Pires" target="_blank" rel="noopener">Como chegar</a>
+              <a class="btn btn-linha" href="https://wa.me/5561981957946" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+            </div>
+          </div>
+          <figure class="loja-img moldura"><img data-src-id="loja" data-w="900" data-h="1100" alt="Prateleiras com vasos de cerâmica na loja" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. Newsletter -->
+    <section class="news" data-ipanema="Newsletter" data-tipo="secao">
+      <div class="wrap news-in">
+        <div>
+          <h2 class="news-tit">Receba os lançamentos antes de todo mundo</h2>
+          <p class="muted">E ganhe 5% de desconto na primeira compra.</p>
+        </div>
+        <form class="news-form" data-news novalidate>
+          <label class="sr-only" for="news-email">Seu e-mail</label>
+          <input class="campo" id="news-email" type="email" placeholder="Seu e-mail" autocomplete="email" required>
+          <button class="btn btn-escuro" type="submit">Quero receber</button>
+          <p class="msg-erro" data-news-erro hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

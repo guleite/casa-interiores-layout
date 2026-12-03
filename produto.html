@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- protótipo de apresentação: fora dos buscadores para não concorrer com a loja real -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Produto — Casa Interiores e Design</title>
+  <meta name="description" content="Móveis e decoração com fábrica própria em Brasília. Frete grátis no DF acima de R$ 1.500.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="produto">
+  <div data-site-header></div>
+
+  <main id="conteudo">
+    <!-- Informações do produto -->
+    <section class="pdp" data-ipanema="Informações do produto" data-tipo="secao">
+      <div class="wrap">
+        <nav class="migalhas" aria-label="Você está em" data-migalhas></nav>
+
+        <div class="pdp-in">
+          <!-- galeria -->
+          <div class="galeria" data-galeria>
+            <ul class="gal-miniaturas" data-miniaturas aria-label="Fotos do produto"></ul>
+            <div class="gal-principal">
+              <div class="gal-trilho" data-trilho-gal tabindex="0" aria-label="Galeria de fotos"></div>
+              <span class="selo" data-selo hidden></span>
+              <div class="gal-pontos" data-pontos aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- compra -->
+          <div class="compra">
+            <a class="compra-cat" data-cat href="categoria.html"></a>
+            <h1 class="compra-tit" data-nome></h1>
+            <p class="compra-aval" data-ipanema="Avaliações" data-tipo="app">
+              <span class="estrelas" aria-hidden="true" data-estrelas></span><span>4,9 de 5 (23 avaliações)</span>
+            </p>
+
+            <div class="compra-preco">
+              <p class="preco-linha"><s data-preco-antigo hidden></s> <strong data-preco></strong></p>
+              <p class="preco-pix"><strong data-pix></strong> no Pix, com 5% de desconto</p>
+              <p class="muted small" data-parcela></p>
+            </div>
+
+            <div class="opcao" data-bloco-cor>
+              <p class="opcao-rot">Acabamento: <strong data-cor-nome></strong></p>
+              <div class="amostras" role="group" aria-label="Acabamento" data-cores></div>
+            </div>
+            <div class="opcao" data-bloco-tam hidden>
+              <p class="opcao-rot" data-tam-rot>Tamanho: <strong data-tam-nome></strong></p>
+              <div class="chips tamanhos" role="group" aria-label="Tamanho" data-tamanhos></div>
+            </div>
+
+            <div class="compra-acoes">
+              <div class="qtd qtd-g" role="group" aria-label="Quantidade">
+                <button type="button" data-q="-1" aria-label="Diminuir quantidade"></button>
+                <span aria-live="polite" data-q-n>1</span>
+                <button type="button" data-q="1" aria-label="Aumentar quantidade"></button>
+              </div>
+              <button class="btn btn-escuro btn-comprar" type="button" data-comprar>Adicionar ao carrinho</button>
+            </div>
+            <button class="btn btn-salvia btn-bloco btn-agora" type="button" data-comprar-agora>Comprar agora</button>
+            <a class="btn btn-linha btn-bloco btn-whats-prod" data-whats-prod target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a>
+
+            <form class="frete" data-frete novalidate>
+              <label class="frete-rot" for="cep">Calcule o frete e o prazo</label>
+              <div class="frete-linha">
+                <input class="campo" id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" aria-describedby="cep-erro">
+                <button class="btn btn-linha" type="submit">Calcular</button>
+              </div>
+              <p class="msg-erro" id="cep-erro" data-cep-erro hidden></p>
+              <ul class="frete-opcoes" data-frete-opcoes aria-live="polite"></ul>
+              <a class="link-cep" href="https://buscacepinter.correios.com.br/" target="_blank" rel="noopener">Não sei meu CEP</a>
+            </form>
+
+            <ul class="garantias" data-ipanema="Selos de benefícios (HTML personalizado)" data-tipo="app">
+              <li data-garantia-1></li>
+              <li><span data-icone="loja"></span>Retire na loja em Vicente Pires, pronto em 1 dia útil</li>
+              <li><span data-icone="cartao"></span>Pagamento seguro no checkout da Nuvemshop</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Descrição do produto -->
+    <section class="sec descricao" data-ipanema="Descrição do produto (sanfonas)" data-tipo="secao">
+      <div class="wrap descricao-in">
+        <div class="descricao-txt">
+          <h2 class="h-sec">Sobre a peça</h2>
+          <p class="lead" data-descricao></p>
+          <div class="ambientadas" data-ambientadas data-ipanema="Fotos ambientadas (Imagem na descrição)" data-tipo="secao"></div>
+        </div>
+        <div class="sanfonas" data-sanfonas></div>
+      </div>
+    </section>
+
+    <!-- Ambiente da peça: muda a cada produto, então não é uma seção fixa do modelo -->
+    <section class="sec" data-ipanema="Ambiente da peça (varia por produto: app ou HTML na descrição)" data-tipo="app">
+      <div class="wrap">
+        <a class="inspira" data-inspira href="ambientes.html">
+          <div class="inspira-img moldura"><img data-inspira-img alt="" loading="lazy" width="1000" height="1250"></div>
+          <div class="inspira-txt">
+            <h2 class="h-sec" data-inspira-tit></h2>
+            <p class="lead" data-inspira-desc></p>
+            <span class="link">Ver o ambiente completo</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Produtos relacionados -->
+    <section class="sec sec-topo0" data-ipanema="Produtos relacionados" data-tipo="secao">
+      <div class="wrap">
+        <div class="sec-cab">
+          <h2 class="h-sec">Complete o ambiente</h2>
+          <p>Peças que conversam com esta, escolhidas pela nossa equipe de design.</p>
+        </div>
+        <div class="grade" data-relacionados></div>
+      </div>
+    </section>
+
+    <!-- barra fixa de compra (celular) -->
+    <div class="barra-compra" data-barra-compra aria-hidden="true" data-ipanema="Barra fixa de compra" data-tipo="app">
+      <div class="barra-compra-info"><span data-barra-nome></span><strong data-barra-preco></strong></div>
+      <button class="btn btn-escuro" type="button" data-comprar tabindex="-1">Adicionar</button>
+    </div>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/product.js"></script>
+</body>
+</html>

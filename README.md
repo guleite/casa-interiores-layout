@@ -1,0 +1,25 @@
+# Casa Interiores e Design: proposta de layout do e-commerce
+
+Protótipo navegável da nova loja virtual da Casa Interiores e Design, loja de móveis e decoração em Vicente Pires, Brasília (DF). O layout foi pensado para ser montado no tema **Ipanema da Nuvemshop**.
+
+## Páginas
+
+- `index.html`: página inicial
+- `categoria.html`: lista de produtos com filtros e busca
+- `produto.html`: página de produto
+- `ambientes.html`: inspiração por ambiente
+- `carrinho.html`: carrinho com cálculo de frete
+- `sobre.html`: institucional, loja física, FAQ e contato
+
+## Como ver
+
+Abra `index.html` no navegador. O site é HTML, CSS e JavaScript puros, sem instalação.
+
+O botão **"Ver seções do Ipanema"**, no canto inferior esquerdo, marca cada bloco com o recurso do tema que o monta: nativo, seção do tema ou app.
+
+## Observações
+
+- As fotos são do Unsplash e devem ser trocadas pelas fotos reais da loja.
+- Depoimentos, avaliações, CNPJ, horário, endereço e políticas são textos provisórios.
+- O checkout é ilustrativo: na loja publicada, o cliente segue para o checkout nativo da Nuvemshop.
+- As páginas têm `noindex` para não aparecerem nos buscadores.

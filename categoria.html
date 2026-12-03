@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- protótipo de apresentação: fora dos buscadores para não concorrer com a loja real -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Produtos — Casa Interiores e Design</title>
+  <meta name="description" content="Sofás, poltronas, mesas, iluminação, tapetes, cortinas e decoração. Casa Interiores e Design, Brasília.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="categoria">
+  <div data-site-header></div>
+
+  <main id="conteudo">
+    <!-- Título da página -->
+    <section class="cat-topo" data-ipanema="Título da página" data-tipo="secao">
+      <div class="wrap">
+        <nav class="migalhas" aria-label="Você está em" data-migalhas></nav>
+        <div class="cat-cab">
+          <h1 class="cat-tit" data-cat-tit>Todos os produtos</h1>
+          <p class="cat-desc" data-cat-desc>Móveis, iluminação, tapetes e objetos escolhidos para casas de Brasília.</p>
+        </div>
+        <div class="chips cat-chips" data-cat-chips></div>
+      </div>
+    </section>
+
+    <!-- Lista de produtos -->
+    <section class="lista" data-ipanema="Lista de produtos (filtros e ordenação nas opções da seção)" data-tipo="secao">
+      <div class="wrap">
+        <div class="ferramentas">
+          <button class="btn btn-linha btn-filtro" type="button" data-abrir-filtros aria-controls="filtros">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtrar <span class="n-filtros" data-n-filtros></span>
+          </button>
+          <p class="contagem" aria-live="polite" data-contagem></p>
+          <label class="ordem"><span>Ordenar por</span>
+            <select class="campo" data-ordem>
+              <option value="relevancia">Relevância</option>
+              <option value="menor">Menor preço</option>
+              <option value="maior">Maior preço</option>
+              <option value="novos">Lançamentos</option>
+              <option value="az">Nome, de A a Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="lista-in">
+          <aside class="filtros" id="filtros" aria-label="Filtros" data-filtros>
+            <div class="filtros-top">
+              <h2>Filtrar</h2>
+              <button class="ic-btn" type="button" data-fechar-filtros aria-label="Fechar filtros">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="filtros-corpo" data-filtros-corpo></div>
+            <div class="filtros-base">
+              <button class="btn btn-linha" type="button" data-limpar>Limpar</button>
+              <button class="btn btn-escuro" type="button" data-fechar-filtros><span data-contagem-2>Ver produtos</span></button>
+            </div>
+          </aside>
+
+          <div class="lista-main">
+            <div class="ativos" data-ativos></div>
+            <div class="grade grade-lista" data-lista></div>
+            <div class="lista-vazia" data-vazio hidden>
+              <div class="vazio-ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></div>
+              <p class="vazio-tit">Nenhum produto com esses filtros</p>
+              <p class="muted">Tire um dos filtros ou veja todos os produtos da categoria.</p>
+              <button class="btn btn-escuro" type="button" data-limpar>Limpar filtros</button>
+            </div>
+            <div class="mais-wrap">
+              <p class="muted small" data-mostrando></p>
+              <div class="barra"><span data-barra-mais></span></div>
+              <button class="btn btn-linha" type="button" data-mais>Carregar mais produtos</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Imagem com texto: ajuda -->
+    <section class="sec sec-topo0" data-ipanema="Imagem com texto" data-tipo="secao">
+      <div class="wrap">
+        <div class="ajuda">
+          <div class="ajuda-img moldura"><img data-src-id="tapeteSala" data-w="800" data-h="1000" alt="Sala com tapete de fibra natural e sofá claro" loading="lazy" width="800" height="1000"></div>
+          <div class="ajuda-txt">
+            <h2 class="h-sec">Na dúvida entre dois modelos?</h2>
+            <p class="lead">Mande uma foto do seu ambiente pelo WhatsApp. A nossa equipe ajuda a escolher medidas, tecidos e cores.</p>
+            <a class="btn btn-escuro" href="https://wa.me/5561981957946?text=Ol%C3%A1!%20Quero%20ajuda%20para%20escolher%20um%20produto." target="_blank" rel="noopener">Pedir ajuda no WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/category.js"></script>
+</body>
+</html>

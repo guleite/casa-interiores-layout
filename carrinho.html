@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- protótipo de apresentação: fora dos buscadores para não concorrer com a loja real -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Carrinho — Casa Interiores e Design</title>
+  <meta name="description" content="Seu carrinho na Casa Interiores e Design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="carrinho">
+  <div data-site-header></div>
+
+  <main id="conteudo">
+    <!-- Página do carrinho (nativa da Nuvemshop, com o estilo do tema) -->
+    <section class="cp" data-ipanema="Página do carrinho (nativa)" data-tipo="nativo">
+      <div class="wrap">
+        <nav class="migalhas" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><span aria-current="page">Carrinho</span></nav>
+        <h1 class="cat-tit cp-tit">Seu carrinho <span class="cp-n" data-cp-n></span></h1>
+
+        <div class="cp-vazio lista-vazia" data-cp-vazio hidden>
+          <div class="vazio-ic" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 8h14l-1.1 12H6.1z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></div>
+          <p class="vazio-tit">Seu carrinho está vazio</p>
+          <p class="muted">Comece pelos sofás feitos na nossa fábrica ou pelos lançamentos da semana.</p>
+          <div class="cp-vazio-ctas">
+            <a class="btn btn-escuro" href="categoria.html?cat=sofas">Ver sofás</a>
+            <a class="btn btn-linha" href="categoria.html?selo=Novo">Ver lançamentos</a>
+          </div>
+        </div>
+
+        <div class="cp-in" data-cp-cheio hidden>
+          <div class="cp-lista">
+            <div data-cp-barra></div>
+            <ul class="cp-itens" data-cp-itens></ul>
+            <a class="link cp-voltar" href="categoria.html">Continuar comprando</a>
+          </div>
+
+          <aside class="resumo" aria-label="Resumo do pedido">
+            <h2 class="resumo-tit">Resumo do pedido</h2>
+
+            <dl class="resumo-linhas">
+              <div><dt>Subtotal</dt><dd data-r-sub></dd></div>
+              <div data-r-desc-linha hidden><dt>Desconto do cupom</dt><dd class="desc" data-r-desc></dd></div>
+              <div><dt>Frete</dt><dd data-r-frete>Calcule abaixo</dd></div>
+            </dl>
+
+            <form class="resumo-bloco" data-cp-frete novalidate>
+              <label class="frete-rot" for="cp-cep">Entrega</label>
+              <div class="frete-linha">
+                <input class="campo" id="cp-cep" inputmode="numeric" autocomplete="postal-code" placeholder="Seu CEP" maxlength="9" aria-describedby="cp-cep-erro">
+                <button class="btn btn-linha" type="submit">Calcular</button>
+              </div>
+              <p class="msg-erro" id="cp-cep-erro" data-cp-cep-erro hidden></p>
+              <fieldset class="frete-escolha" data-cp-opcoes hidden><legend class="sr-only">Escolha a entrega</legend></fieldset>
+            </form>
+
+            <form class="resumo-bloco" data-cp-cupom novalidate>
+              <label class="frete-rot" for="cp-cupom">Cupom de desconto</label>
+              <div class="frete-linha">
+                <input class="campo" id="cp-cupom" autocomplete="off" placeholder="Digite o código" aria-describedby="cp-cupom-msg">
+                <button class="btn btn-linha" type="submit">Aplicar</button>
+              </div>
+              <p class="small" id="cp-cupom-msg" data-cp-cupom-msg hidden></p>
+            </form>
+
+            <div class="resumo-total">
+              <div class="total-linha"><span>Total</span><strong data-r-total></strong></div>
+              <p class="muted small" data-r-cond></p>
+            </div>
+
+            <button class="btn btn-escuro btn-bloco btn-finalizar" type="button" data-checkout>Finalizar compra</button>
+            <div class="resumo-pagto">
+              <p class="muted small">Pagamento seguro no checkout da Nuvemshop</p>
+              <ul class="pagto pagto-claro"><li>Pix</li><li>Visa</li><li>Mastercard</li><li>Elo</li><li>Amex</li><li>Boleto</li></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Produtos sugeridos -->
+    <section class="sec sec-topo0" data-cp-sugestoes-sec data-ipanema="Produtos sugeridos (app de venda cruzada)" data-tipo="app">
+      <div class="wrap">
+        <div class="sec-cab">
+          <h2 class="h-sec">Para completar</h2>
+          <p>Peças menores que fazem diferença no ambiente e entram no mesmo frete.</p>
+        </div>
+        <div class="grade" data-cp-sugestoes></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/cart-page.js"></script>
+</body>
+</html>

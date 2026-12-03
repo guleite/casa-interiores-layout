@@ -1,0 +1,5 @@
+# arquivos internos da agência: ficam só na máquina
+.claude/
+docs/
+tools/
+assets/img/logo-original.png
